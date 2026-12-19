@@ -1,0 +1,104 @@
+What is @app.put("/updatepurchase")?
+
+Answer: It is a decorator that defines a PUT API endpoint.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is r: u_records?
+
+Answer: It is a Pydantic model used to validate the  request data.
+
+Cross-question: Agar required field missing ho?
+
+Answer: FastAPI automatically returns a 422 validation error.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is get_con()?
+
+Answer: It is a function that establishes a connection with the database.
+
+Cross-question: Why did you create a separate database.py file?
+
+Answer: To reuse the database connection logic across multiple APIs and avoid repeating code.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is conn.cursor()?
+
+Answer: A cursor is used to execute SQL queries on the database.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What does c.execute() do?
+
+Answer: It executes the SQL query.
+
+Cross-question: Why did you use %s instead of directly passing values?
+
+Answer: To pass values safely using parameterized queries and help prevent SQL injection.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Why did you use conn.commit()?
+
+Answer: To permanently save the changes in the database.
+
+Cross-question: What happens if you don't use commit?
+
+Answer: If autocommit is disabled, the changes won't be permanently saved.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+What is the purpose of try-except?
+
+Answer: It is used for exception handling. If an error occurs, the API can handle it instead of crashing unexpectedly.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q11. Why did you use HTTPException?
+
+Answer: To return a proper HTTP error response to the client.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q12. What does status code 500 mean?
+
+Answer: Internal Server Error. It means something went wrong on the server side.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q13. Why did you use finally?
+
+Answer: Finally executes whether an exception occurs or not. Here, I use it to close the database connection.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What happens if the database connection fails?
+
+Answer: An exception will occur, and the API will return a 500 error.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What happens if the purchase ID doesn't exist?
+
+Answer: The UPDATE query won't update any record.
+
+Cross-question: How will you handle it?
+
+Answer: I can check cursor.rowcount. If it is zero, I can return a 404 Not Found error.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What is the difference between commit and rollback?
+
+Answer:
+
+commit(): Saves database changes.
+rollback(): Reverts uncommitted changes if something goes wrong.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q18. Is your API synchronous or asynchronous?
+
+Answer: It is synchronous because I have used def instead of async def.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+How will you test this API?
+
+Answer: I can test it using Swagger UI or Postman by sending a PUT request with the purchase ID and updated status.
+
+Q20. What is the response if the update is successful?
+
+Answer:
+
+{
+  "message": "Updated successfully"
+}
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What is app = FastAPI()?	
+It creates the FastAPI application instance.
