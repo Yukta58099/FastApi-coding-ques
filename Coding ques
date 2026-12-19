@@ -102,3 +102,6 @@ Answer:
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 What is app = FastAPI()?	
 It creates the FastAPI application instance.
+
+What is r.p_status?	It accesses the purchase status from the request model.
+What is r.p_id?	It accesses the purchase ID from the request model.
